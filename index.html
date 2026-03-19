@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BJD - Battle Jack Destiny</title>
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background-color: #000; height: 100%; width: 100%; color: white; }
+        #rotate-msg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; justify-content: center; align-items: center; text-align: center; z-index: 1000; }
+        @media screen and (orientation: portrait) { #rotate-msg { display: flex; } }
+        canvas { display: block; }
+    </style>
+</head>
+<body onclick="start()">
+    <div id="rotate-msg"><h1>🔄 PLEASE ROTATE</h1><p>BJD Game Pat Mobile mein chalta hai.</p></div>
+    <canvas id="gameCanvas"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let progress = 0;
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        function draw() {
+            ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            let cx = canvas.width/2; let cy = canvas.height/2;
+            if (progress < 100) {
+                progress += 0.7;
+                ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 30px Arial';
+                ctx.fillText('BATTLE JACK DESTINY', cx, cy - 20);
+                ctx.fillStyle = '#ff0000'; ctx.fillRect(cx - 150, cy + 50, progress * 3, 10);
+                requestAnimationFrame(draw);
+            } else {
+                ctx.fillStyle = '#ffcc00'; ctx.font = 'bold 25px Arial'; ctx.textAlign = 'center';
+                ctx.fillText('MLOVELY - UID: 000001', cx, cy - 30);
+                ctx.fillStyle = '#fff'; ctx.font = '18px Arial';
+                ctx.fillText('PATNA METRO MAP CONNECTING...', cx, cy + 30);
+                ctx.fillStyle = '#00ff00'; ctx.fillText('● SERVER ONLINE', cx, cy + 70);
+            }
+        }
+        function start() { if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); draw(); }
+        draw();
+    </script>
+</body>
+</html>
